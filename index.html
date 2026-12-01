@@ -80,7 +80,7 @@ h2{font-size:clamp(32px,3.6vw,42px);margin-bottom:6px}
 .venue{margin:0 0 10px;color:var(--soft)}
 .venue i{color:var(--ink)}
 .pub p.sum{margin:0 0 12px;max-width:68ch}
-.rev{margin:0 0 12px;font-size:17px;color:var(--soft);max-width:68ch;border-left:2px solid var(--rub);padding-left:14px;font-style:italic}.rev b{color:var(--ink);font-weight:500;font-style:normal;font-variant-caps:all-small-caps;letter-spacing:.05em}
+.rev{margin:0 0 14px;font-size:17px;max-width:70ch;border-left:2px solid var(--rub);padding-left:14px}.rev b{display:block;color:var(--rub);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.06em}.rev ul{list-style:none;margin:2px 0 0;padding:0}.rev li{padding:3px 0}.rev a{color:var(--ink);text-decoration-color:var(--rule)}.rev a:hover{color:var(--rub);text-decoration-color:var(--rub)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .acts .btn{min-height:40px;font-size:16px;padding:0 14px}
 .oa{font-size:16px;color:var(--rub);font-style:italic}
@@ -203,7 +203,13 @@ footer .wrap::before{content:"❦";display:block;color:var(--rub);font-style:nor
       venue: "Leiden: Brill, 2023.",
       summary: "A study of the Jesuit missions of Maynas, founded in 1638 across a vast Amazonian territory that today spans border areas of Ecuador and Peru, and of the relations of religion and power that shaped them.",
       link: "https://brill.com/display/title/60091", cover: "brill",
-      reviews: ["Jason Dyck, Journal of Colonialism and Colonial History (2026)", "Tobias Winnerling, Zeitschrift für Historische Forschung (2025)", "Anna Guiteras Mombiola, Hispanic American Historical Review (2024)", "Edith Llamas Camacho, Journal of Jesuit Studies (2024)", "Arne Helge Teigen, Norwegian Journal of Missiology (2024)"],
+      reviews: [
+        {by: "Jason Dyck", in: "Journal of Colonialism and Colonial History", ref: "27, no. 1 (2026)", url: "https://doi.org/10.1353/cch.2026.a994751"},
+        {by: "Tobias Winnerling", in: "Zeitschrift für Historische Forschung", ref: "52, no. 1 (2025): 174–176", url: "https://doi.org/10.3790/zhf.2025.408148"},
+        {by: "Anna Guiteras Mombiola", in: "Hispanic American Historical Review", ref: "104, no. 3 (2024): 509–511", url: "https://doi.org/10.1215/00182168-11189754"},
+        {by: "Edith Llamas Camacho", in: "Journal of Jesuit Studies", ref: "11, no. 3 (2024): 497–500", url: "https://doi.org/10.1163/22141332-11030008-04"},
+        {by: "Arne Helge Teigen", in: "Norwegian Journal of Missiology", ref: "78, no. 2 (2024): 145–147", url: "https://doi.org/10.48626/ntm.v78i2.5598"}
+      ],
       cite: A + "Missionizing on the Edge: Religion and Power in the Jesuit Missions of Spanish Amazonia. Leiden: Brill, 2023."
     },
     {
@@ -212,7 +218,10 @@ footer .wrap::before{content:"❦";display:block;color:var(--rub);font-style:nor
       venue: "London: Palgrave Macmillan, 2022.",
       summary: "Examines how Spaniards and Portuguese competed to attract Native peoples and other settlers to their side of the South American borderlands in the second half of the eighteenth century.",
       link: "https://doi.org/10.1007/978-3-031-13245-2", cover: "palgrave",
-      reviews: ["Liz Elizondo, The Journal of Military History (2024)", "Guillaume Candela, Hispanic American Historical Review (2023)"],
+      reviews: [
+        {by: "Guillaume Candela", in: "Hispanic American Historical Review", ref: "104, no. 1 (2024): 131–133", url: "https://doi.org/10.1215/00182168-10943049"},
+        {by: "Liz Elizondo", in: "The Journal of Military History", ref: "88, no. 1 (2024): 196–197", url: "https://www.smh-hq.org/jmh/jmhvols/881.html"}
+      ],
       cite: A + "Natives, Iberians, and Imperial Loyalties in the South American Borderlands, 1750–1800. London: Palgrave Macmillan, 2022. https://doi.org/10.1007/978-3-031-13245-2."
     },
     // ---------- ARTICLES AND CHAPTERS ----------
@@ -308,7 +317,7 @@ footer .wrap::before{content:"❦";display:block;color:var(--rub);font-style:nor
           <h3>${esc(p.title)}</h3>
           <p class="venue">${p.venue}</p>
           <p class="sum">${esc(p.summary)}</p>
-          ${p.reviews ? `<p class="rev"><b>Reviewed by</b> ${p.reviews.map(esc).join("; ")}</p>` : ""}
+          ${p.reviews ? `<div class="rev"><b>Reviews</b><ul>${p.reviews.map(r => `<li><a href="${esc(r.url)}">${esc(r.by)}, <i>${esc(r.in)}</i> ${esc(r.ref)}</a></li>`).join("")}</ul></div>` : ""}
           <div class="acts">
             ${p.link ? `<a class="btn" href="${esc(p.link)}">Read online</a>` : ""}
             <button class="btn" type="button" data-cite="${esc(p.cite)}">Copy citation</button>
