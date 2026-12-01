@@ -316,7 +316,7 @@ footer .wrap::before{content:"❦";display:block;color:var(--rub);font-style:nor
           <p class="venue">${p.venue}</p>
           <p class="sum">${esc(p.summary)}</p>
           <div class="acts">
-            ${p.link ? `<a class="btn" href="${esc(p.link)}">${p.type === "book" ? "Available formats" : "Read online"}</a>` : ""}
+            ${p.link ? `<a class="btn" href="${esc(p.link)}">${p.type === "book" || p.type === "chapter" ? "Available formats" : "Read online"}</a>` : ""}
             ${p.oa ? `<span class="oa">Open access</span>` : ""}
           </div>
           ${p.reviews ? `<div class="rev"><b>Reviews</b><ul>${p.reviews.map(r => `<li><a href="${esc(r.url)}">${esc(r.by)}, <i>${esc(r.in)}</i> ${esc(r.ref)}</a></li>`).join("")}</ul></div>` : ""}
